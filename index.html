@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Media Pembelajaran: Metamorfosis Kupu-kupu (Offline)</title>
+  <style>
+    :root{
+      --bg:#f8fafc; --card:#ffffff; --muted:#6b7280; --accent:#0ea5e9;
+      --accent-2:#fb7185;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#ffffff);color:#0f172a;line-height:1.45}
+    .wrap{max-width:1100px;margin:28px auto;padding:18px}
+    .card{background:var(--card);border-radius:14px;box-shadow:0 6px 20px rgba(2,6,23,0.06);overflow:hidden}
+    header{padding:20px 24px;border-bottom:1px solid #eef2f6}
+    h1{margin:0;font-size:20px}
+    .subtitle{color:var(--muted);font-size:13px;margin-top:6px}
+    .layout{display:grid;grid-template-columns:2fr 1fr;gap:18px;padding:20px}
+    @media (max-width:880px){.layout{grid-template-columns:1fr}}
+    .stage-card{padding:18px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#fbfbff);min-height:260px}
+    .stage-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .stage-title{font-weight:700;font-size:18px}
+    .controls button{margin-left:8px}
+    .svg-wrap{display:flex;align-items:center;justify-content:center;padding:12px}
+    .details{margin-top:8px;color:var(--muted);font-size:14px}
+    .nav{display:flex;gap:8px;margin-top:12px}
+    button{cursor:pointer;padding:8px 12px;border-radius:8px;border:1px solid rgba(15,23,42,0.06);background:#fff}
+    button.primary{background:var(--accent);color:#fff;border:0}
+    button.ghost{background:transparent}
+    .aside{padding:14px}
+    .summary-list{display:grid;gap:8px}
+    .summary-item{display:flex;gap:10px;align-items:start;padding:8px;border-radius:8px;background:#f8fafc}
+    .small-ico{width:40px;height:40px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#fff}
+    .quiz{margin-top:14px}
+    .quiz .q{margin-bottom:12px}
+    .choices label{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px}
+    .choices input{transform:scale(1.05)}
+    .result{margin-top:10px;padding:10px;border-radius:8px;background:#f1f5f9;color:#0f172a}
+    footer{padding:12px 18px;border-top:1px solid #eef2f6;font-size:13px;color:var(--muted)}
+    /* Butterfly animation */
+    .butterfly{width:180px;height:120px;position:relative;display:inline-block}
+    .wing{position:absolute;top:10px;width:80px;height:80px;border-radius:50% 50% 40% 60%/50% 50% 50% 50%;transform-origin:10% 50%}
+    .wing.left{left:10px;background:linear-gradient(135deg,#fde68a,#f97316);transform-origin:right center;animation:flap 1.2s ease-in-out infinite}
+    .wing.right{right:10px;background:linear-gradient(135deg,#fecaca,#ef4444);transform-origin:left center;animation:flap 1.2s ease-in-out infinite}
+    .body{position:absolute;left:50%;top:32px;width:12px;height:56px;background:#7c3aed;border-radius:8px;transform:translateX(-50%)}
+    @keyframes flap{
+      0%{transform:rotate(0deg) scale(1)}
+      50%{transform:rotate(18deg) scale(1.02)}
+      100%{transform:rotate(0deg) scale(1)}
+    }
+    /* small responsiveness */
+    .img-real{max-width:100%;border-radius:10px;display:block;margin:6px 0}
+    .controls .btn-small{padding:6px 8px;font-size:13px}
+    .print-hide{display:inline-block}
+    @media print{.print-hide{display:none}}
+    .hint{font-size:12px;color:var(--muted);margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <h1>Media Pembelajaran: Metamorfosis Kupu-kupu (Offline)</h1>
+        <div class="subtitle">Interaktif, animasi ringan, dan bisa ditambahkan foto asli. Simpan sebagai file .html lalu buka di browser.</div>
+      </header>
+
+      <div class="layout">
+        <!-- LEFT: content -->
+        <section>
+          <div class="stage-card" id="stageCard">
+            <div class="stage-head">
+              <div>
+                <div class="stage-title" id="stageTitle">Telur (Egg)</div>
+                <div class="subtitle" id="stageShort">Tahap awal — butir kecil menempel di daun</div>
+              </div>
+              <div class="controls">
+                <button id="prevBtn" class="btn-small">Sebelumnya</button>
+                <button id="nextBtn" class="primary btn-small">Berikutnya</button>
+              </div>
+            </div>
+
+            <div class="svg-wrap" id="svgWrap" style="margin-top:12px">
+              <!-- Animated SVG / placeholder. JS will swap content -->
+              <div id="illustration" aria-hidden>
+                <!-- Default: Telur SVG -->
+                <svg viewBox="0 0 200 160" width="320" height="200" role="img" aria-label="Telur">
+                  <ellipse cx="100" cy="92" rx="50" ry="64" fill="#fff8e1" stroke="#f59e0b" stroke-width="3"/>
+                  <text x="100" y="30" text-anchor="middle" font-size="14" fill="#475569">Telur</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="details" id="stageDetails">
+              Kupu-kupu dewasa meletakkan telur pada daun tanaman inang. Di sini embrio berkembang sampai menetas menjadi ulat.
+            </div>
+
+            <div class="nav" style="margin-top:14px">
+              <div style="display:flex;gap:6px">
+                <button onclick="goTo(0)">1</button>
+                <button onclick="goTo(1)">2</button>
+                <button onclick="goTo(2)">3</button>
+                <button onclick="goTo(3)">4</button>
+              </div>
+
+              <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+                <button id="toggleDetail" class="ghost btn-small">Sembunyikan detail</button>
+                <button onclick="window.print()" class="btn-small print-hide">Cetak Ringkasan</button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- RIGHT: summary + quiz -->
+        <aside class="aside">
+          <div style="background:#fff;padding:12px;border-radius:10px">
+            <h3 style="margin:0 0 8px 0">Ringkasan Tahap</h3>
+            <div class="summary-list" id="summaryList">
+              <div class="summary-item">
+                <div class="small-ico">🥚</div>
+                <div><strong>Telur</strong><div class="subtitle">Tahap awal — telur menempel di daun</div></div>
+              </div>
+              <div class="summary-item">
+                <div class="small-ico">🐛</div>
+                <div><strong>Ulat</strong><div class="subtitle">Pertumbuhan & makan daun</div></div>
+              </div>
+              <div class="summary-item">
+                <div class="small-ico">🪲</div>
+                <div><strong>Kepompong</strong><div class="subtitle">Perombakan tubuh menjadi imago</div></div>
+              </div>
+              <div class="summary-item">
+                <div class="small-ico">🦋</div>
+                <div><strong>Kupu-kupu Dewasa</strong><div class="subtitle">Terbang, makan nektar, bereproduksi</div></div>
+              </div>
+            </div>
+
+            <hr style="margin:10px 0;border:none;border-top:1px solid #eef2f6">
+
+            <div class="quiz">
+              <h4 style="margin:0 0 8px 0">Kuis Singkat</h4>
+              <div id="quizArea">
+                <!-- JS generates questions -->
+              </div>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button id="submitQuiz" class="primary">Kirim</button>
+                <button id="resetQuiz">Reset</button>
+              </div>
+              <div id="quizResult"></div>
+            </div>
+
+            <hr style="margin:12px 0;border:none;border-top:1px solid #eef2f6">
+            <div class="hint">Tambahkan foto asli: taruh file gambar (jpg/png) di folder yang sama, lalu gunakan tombol 'Ganti Foto' di bawah (atau edit tag &lt;img src=&quot;namafile.jpg&quot;&gt;).</div>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <input id="fileInput" type="file" accept="image/*" style="display:none" />
+              <button onclick="document.getElementById('fileInput').click()">Ganti Foto</button>
+              <button onclick="resetImage()">Kembali default</button>
+            </div>
+
+            <div style="margin-top:8px">
+              <img id="realImage" class="img-real" alt="Foto (opsional)" style="display:none"/>
+            </div>
+
+          </div>
+        </aside>
+      </div>
+
+      <footer>
+        Petunjuk: Gunakan tombol nomor untuk lompat tahap. Tombol 'Ganti Foto' untuk menampilkan gambar lokal (contoh: letakkan file kupu.jpg di folder yang sama dan pilih file tersebut). File ini 100% offline.
+      </footer>
+    </div>
+  </div>
+
+<script>
+/* ---- Data stage + illustrations (SVG strings) ---- */
+const stages = [
+  {
+    id:'telur', title:'Telur (Egg)', short:'Tahap awal — butir kecil menempel di daun',
+    details:'Kupu-kupu dewasa meletakkan telur pada daun tanaman inang. Di sini embrio berkembang sampai menetas menjadi ulat.',
+    svg:`<svg viewBox="0 0 200 160" width="320" height="200" role="img" aria-label="Telur">
+      <ellipse cx="100" cy="92" rx="50" ry="64" fill="#fff8e1" stroke="#f59e0b" stroke-width="3"/>
+      <text x="100" y="30" text-anchor="middle" font-size="14" fill="#475569">Telur</text>
+    </svg>`
+  },
+  {
+    id:'ulat', title:'Ulat (Larva)', short:'Tahap memakan — pertumbuhan cepat',
+    details:'Setelah menetas, ulat akan makan daun tanaman inang secara intensif, bertumbuh dan berganti kulit beberapa kali (instar).',
+    svg:`<svg viewBox="0 0 240 120" width="340" height="170" role="img" aria-label="Ulat">
+      <g transform="translate(10,20)">
+        <circle cx="30" cy="50" r="18" fill="#bbf7d0" />
+        <circle cx="60" cy="50" r="20" fill="#86efac" />
+        <circle cx="95" cy="50" r="18" fill="#bbf7d0" />
+        <circle cx="125" cy="50" r="16" fill="#86efac" />
+        <circle cx="155" cy="50" r="12" fill="#bbf7d0" />
+        <text x="120" y="10" fill="#475569" text-anchor="middle">Ulat</text>
+      </g>
+    </svg>`
+  },
+  {
+    id:'kepompong', title:'Kepompong (Pupa)', short:'Perubahan besar terjadi di dalam kepompong.',
+    details:'Ulat berubah menjadi kepompong (pupa). Di dalamnya tubuh ulat terstruktur ulang menjadi bentuk kupu-kupu dewasa.',
+    svg:`<svg viewBox="0 0 200 160" width="320" height="200" role="img" aria-label="Kepompong">
+      <path d="M100 18 C78 26, 72 60, 100 112 C128 60,122 26,100 18 Z" fill="#e6eeff" stroke="#6366f1" stroke-width="3" />
+      <text x="100" y="30" text-anchor="middle" font-size="14" fill="#475569">Kepompong</text>
+    </svg>`
+  },
+  {
+    id:'dewasa', title:'Kupu-kupu Dewasa (Imago)', short:'Tahap terbang dan bereproduksi.',
+    details:'Kupu-kupu dewasa keluar dari kepompong dengan sayap yang mengembang. Mereka mencari bunga untuk nektar dan pasangan untuk bereproduksi.',
+    svg:`<div style="display:flex;flex-direction:column;align-items:center">
+      <div class="butterfly" aria-hidden>
+        <div class="wing left"></div>
+        <div class="wing right"></div>
+        <div class="body"></div>
+      </div>
+      <div style="margin-top:8px;font-size:14px;color:#475569">Kupu-kupu Dewasa</div>
+    </div>`
+  }
+];
+
+let idx = 0;
+const titleEl = document.getElementById('stageTitle');
+const shortEl = document.getElementById('stageShort');
+const detailsEl = document.getElementById('stageDetails');
+const illustr = document.getElementById('illustration');
+
+function renderStage(){
+  const s = stages[idx];
+  titleEl.textContent = s.title;
+  shortEl.textContent = s.short;
+  detailsEl.textContent = s.details;
+  illustr.innerHTML = s.svg;
+  // enable/disable prev/next
+  document.getElementById('prevBtn').disabled = idx===0;
+  document.getElementById('nextBtn').disabled = idx===stages.length-1;
+  document.getElementById('toggleDetail').textContent = (detailsEl.style.display==='none') ? 'Tampilkan detail' : 'Sembunyikan detail';
+}
+function goTo(i){
+  idx = i;
+  renderStage();
+}
+document.getElementById('prevBtn').addEventListener('click', ()=>{ idx = Math.max(0, idx-1); renderStage()});
+document.getElementById('nextBtn').addEventListener('click', ()=>{ idx = Math.min(stages.length-1, idx+1); renderStage()});
+document.getElementById('toggleDetail').addEventListener('click', ()=>{
+  if(detailsEl.style.display==='none'){ detailsEl.style.display='block'; document.getElementById('toggleDetail').textContent='Sembunyikan detail' }
+  else { detailsEl.style.display='none'; document.getElementById('toggleDetail').textContent='Tampilkan detail' }
+});
+renderStage();
+
+/* ---- Quiz logic ---- */
+const quiz = [
+  {q:"Tahap apakah yang terjadi setelah telur menetas?", choices:["Kepompong","Ulat","Kupu-kupu dewasa"], a:1},
+  {q:"Di mana kupu-kupu dewasa biasanya meletakkan telurnya?", choices:["Di tanah","Pada daun tanaman inang","Di air"], a:1},
+  {q:"Proses berganti kulit pada ulat disebut?", choices:["Moulting (ganti kulit)","Metamorfosis","Pupasi"], a:0}
+];
+const quizArea = document.getElementById('quizArea');
+const answers = Array(quiz.length).fill(null);
+function renderQuiz(){
+  quizArea.innerHTML = '';
+  quiz.forEach((item, i)=>{
+    const div = document.createElement('div'); div.className='q';
+    const qTitle = document.createElement('div'); qTitle.innerHTML = `<strong>${i+1}. ${item.q}</strong>`;
+    div.appendChild(qTitle);
+    const choices = document.createElement('div'); choices.className='choices';
+    item.choices.forEach((c, ci)=>{
+      const lbl = document.createElement('label');
+      const input = document.createElement('input'); input.type='radio'; input.name='q'+i; input.value=ci;
+      input.checked = (answers[i]===ci);
+      input.addEventListener('change', ()=>{ answers[i]=ci; });
+      lbl.appendChild(input);
+      const span = document.createElement('span'); span.textContent=c;
+      lbl.appendChild(span);
+      choices.appendChild(lbl);
+    });
+    div.appendChild(choices);
+    quizArea.appendChild(div);
+  });
+}
+document.getElementById('submitQuiz').addEventListener('click', ()=>{
+  let score=0; quiz.forEach((q,i)=>{ if(answers[i]===q.a) score++ });
+  const res = document.getElementById('quizResult');
+  res.innerHTML = `<div class="result"><strong>Skor: ${score} / ${quiz.length}</strong>
+    <div style="margin-top:6px;font-size:13px;color:${score===quiz.length?'green':'#374151'}">Jawaban benar: ${quiz.map((q,i)=> (i+1)+'. '+q.choices[q.a]).join(' — ')}</div></div>`;
+});
+document.getElementById('resetQuiz').addEventListener('click', ()=>{
+  for(let i=0;i<answers.length;i++)answers[i]=null;
+  renderQuiz();
+  document.getElementById('quizResult').innerHTML='';
+});
+renderQuiz();
+
+/* ---- Image upload (local) ---- */
+const fileInput = document.getElementById('fileInput');
+const realImage = document.getElementById('realImage');
+fileInput.addEventListener('change', (ev)=>{
+  const f = ev.target.files[0];
+  if(!f) return;
+  const url = URL.createObjectURL(f);
+  realImage.src = url; realImage.style.display='block';
+});
+function resetImage(){ realImage.src=''; realImage.style.display='none'; fileInput.value=''; }
+
+/* ---- Optional: allow keyboard arrows navigation ---- */
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='ArrowLeft'){ idx = Math.max(0, idx-1); renderStage() }
+  if(e.key==='ArrowRight'){ idx = Math.min(stages.length-1, idx+1); renderStage() }
+});
+
+/* Notes for teacher / customization (visible only in code):
+ - Untuk memasukkan foto asli (mis. kupu.jpg): letakkan file 'kupu.jpg' di folder yang sama,
+   lalu Anda bisa modifikasi tag <img id="realImage" src="kupu.jpg"> atau gunakan tombol 'Ganti Foto'.
+ - Untuk menambah soal, edit array `quiz` di atas.
+ - Untuk mengganti teks/terjemahan, edit objek `stages`.
+ - Untuk mengekspor hasil kuis per peserta: bisa tambahkan localStorage atau formulir input nama.
+*/
+</script>
+</body>
+</html>
